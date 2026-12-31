@@ -2,6 +2,8 @@
 
 A calm, artwork-first look for Jellyfin that feels the same on the TV, on a computer and on a phone. Made in the UK, for UK households: BBFC-style age ratings and "Series 1", not "Season 1".
 
+> **This is my personal setup.** I'm sharing it so anyone can use it, copy it or change it as they wish, but it isn't an actively maintained project. I'll update it for new versions of Jellyfin as and when I update my own server, so please don't rely on fixes, support or a timetable.
+
 **On the TV and computer**
 
 ![Home, a film, a show, and the details further down a film page](screenshots/tv.png)
