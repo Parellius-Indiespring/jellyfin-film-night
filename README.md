@@ -33,7 +33,7 @@ A calm, artwork-first look for Jellyfin that feels the same on the TV, on a comp
 - **TV:** predictable remote control navigation, a banner that never jumps, details below the fold, no flashing or settling as pages load.
 - **Computer:** the TV layout by itself, plus a top bar and row arrows for the mouse. Choose Desktop under Settings > Display to opt out.
 - **Phone and foldables:** full-bleed artwork, a banner you can swipe, series buttons, big episode rows, proper actor pages, menus that slide up from the bottom.
-- **Player and pause screen:** the title logo and a clean set of controls while you watch. Pause for a moment and you get full-screen artwork, which episode it is and how long is left.
+- **Player and pause screen:** the title logo and a clean set of controls while you watch. Pause for a moment and you get full-screen artwork, which episode it is and how long is left. The "Next episode" box matches too.
 - **No surprise trailers:** the home banner only ever shows artwork.
 - **Requests:** if you use Seerr through Jellyfin Enhanced, request pages match, quality is one tap, and a request can be undone for 7 seconds.
 - **Actor pages:** "Also appeared in" shows what else someone has been in.
@@ -68,6 +68,7 @@ Then hard-refresh your browser, and close and reopen Jellyfin on TVs.
 - Works where Jellyfin uses the web interface: browsers, LG webOS, and the Jellyfin phone apps. It can't restyle native apps, so it won't show on Android TV, Fire TV, Apple TV or Roku.
 - Tested on Jellyfin 12.4 with an LG G6 and in Chromium at phone, foldable, computer and TV sizes. Not tested on iPhones, Samsung TVs or older versions.
 - Actor pages send the actor's IMDb number to Wikidata when the helper isn't used. Nothing about you or your library is sent.
+- If a title is missing its UK rating, set it in Jellyfin's metadata editor. A plain U, 12, 12A, 15 or 18 gets its badge automatically.
 - The rating symbols are the BBFC's trademarks, used here only to show a title's rating. This project isn't connected to the BBFC, Jellyfin or any plugin author.
 
 ## Thanks

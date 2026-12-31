@@ -281,7 +281,7 @@ var wheelAt=0;document.addEventListener('wheel',function(){wheelAt=Date.now();},
   new MutationObserver(ukRequest).observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('scroll',function(e){var c=e.target;if(!c.classList||!c.classList.contains('modal-content')||!c.closest('.je-more-info-modal'))return;if(Date.now()-wheelAt<800){cancelAnimationFrame(askRun);askRun=0;askAt=c.scrollTop;}else if(!askRun&&Math.abs(c.scrollTop-askAt)>2)c.scrollTop=askAt;c.parentNode.classList.toggle('tv-deep',c.scrollTop>innerHeight*.12);},true);
   function badges(){rate=false;[].forEach.call(document.querySelectorAll('.mediaInfoOfficialRating:not([data-uk]),.spec-cert:not([data-uk])'),function(e){
-    var m=/^\s*(?:GB|UK)[-: ]?(U|PG|12A|12|15|18|R18)\s*$/i.exec(e.textContent);if(!e.textContent.trim())return;e.setAttribute('data-uk',m?m[1].toUpperCase():'');if(m){e.setAttribute('role','img');e.setAttribute('aria-label','Rated '+m[1].toUpperCase());}});}
+    var m=/^\s*(?:GB|UK)[-: ]?(U|PG|12A|12|15|18|R18)\s*$/i.exec(e.textContent)||/^\s*(U|12A|12|15|18)\s*$/.exec(e.textContent);if(!e.textContent.trim())return;e.setAttribute('data-uk',m?m[1].toUpperCase():'');if(m){e.setAttribute('role','img');e.setAttribute('aria-label','Rated '+m[1].toUpperCase());}});}
   new MutationObserver(function(){if(!rate){rate=true;requestAnimationFrame(badges);}}).observe(document.documentElement,{childList:true,subtree:true});
   function filmPage(){return isTV&&document.querySelector('#itemDetailPage.tv-film:not(.hide)');}
   var tick=false;
@@ -588,6 +588,12 @@ var wheelAt=0;document.addEventListener('wheel',function(){wheelAt=Date.now();},
     var q=document.getElementById('tv-pause-ep'),d=p&&p.overlayDetails;
     if(!q&&d&&d.parentNode){q=document.createElement('div');q.id='tv-pause-ep';d.parentNode.insertBefore(q,d);}
     if(q){var logo=p.overlayLogo&&p.overlayLogo.getAttribute('src'),x=logo?ep:name+(ep?' \u00b7 '+ep:'');if(q.textContent!==x)q.textContent=x;q.classList.toggle('big',!logo);}
+    /* episodes carry no age rating of their own, so show the one their show has */
+    if(d&&i.Type==='Episode'&&!i.OfficialRating&&i.SeriesId&&d.children.length&&!d.querySelector('.mediaInfoOfficialRating')){var s=lookup(i.SeriesId);
+      if(s&&s.OfficialRating){var c=document.createElement('span');c.className='mediaInfoOfficialRating';c.textContent=s.OfficialRating;d.insertBefore(c,d.children[1]||null);}}
   }
-  setInterval(fill,700);document.addEventListener('je:pause-screen-shown',fill);
+  /* "Bluey - S1:E2 - Hospital" becomes "Bluey" and "Series 1 · Episode 2 · Hospital" */
+  function next(){var t=document.querySelector('.upNextContainer:not(.hide) .upNextDialog-title'),m=t&&/^(.*?) - S(\d+):E(\d+)(?:-E?\d+)? - (.*)$/.exec(t.textContent);
+    if(m)t.textContent=m[1]+'\nSeries '+(+m[2])+' \u00b7 Episode '+(+m[3])+' \u00b7 '+m[4];}
+  setInterval(function(){fill();next();},700);document.addEventListener('je:pause-screen-shown',fill);
 })();
