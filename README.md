@@ -54,9 +54,17 @@ Then hard-refresh your browser, and close and reopen Jellyfin on TVs.
 
 `optional/` has a tiny nginx container that adds posters to "Also appeared in" (from TMDB, using your own free token) and a storage bar on the profile page. Copy `tmdb.conf.example` to `tmdb.conf`, set your media path in `docker-compose.yml`, start it, then put its address in `HELPER` near the top of `theme.js` and run the installer again. It has no login, so keep it on your home network. Without it, actor pages use text tiles from Wikidata.
 
+## Android TV, Fire TV, Apple TV, Roku and Samsung
+
+Most apps on these devices ignore custom styling, so there is a companion theme for [Moonfin](https://github.com/Moonfin-Client), a free, open-source set of Jellyfin apps: [`moonfin/matinee.theme.json`](moonfin/matinee.theme.json). It has the same colours, a tall artwork banner, the logo over the picture, and the details further down the page.
+
+You need Moonfin 3.2 or newer. Upload the file on the Moonbase plugin's page in your Jellyfin dashboard, pick Matinee in the app, and say yes when it offers the theme's layout. It's a close relative, not a copy: the rating badges, undo button and animations are only in the web version.
+
+**Early version:** it passes Moonfin's own theme checker, but hasn't been tried on a real device yet.
+
 ## Good to know
 
-- Works where Jellyfin uses the web interface: browsers, LG webOS, and the Jellyfin phone apps. It can't restyle native apps such as Android TV or Swiftfin.
+- Works where Jellyfin uses the web interface: browsers, LG webOS, and the Jellyfin phone apps. It can't restyle native apps such as Jellyfin for Android TV or Swiftfin; see the Moonfin version above.
 - Tested on Jellyfin 12.4 with an LG G6 and in Chromium at phone, foldable, computer and TV sizes. Not tested on iPhones, Samsung TVs or older versions.
 - Actor pages send the actor's IMDb number to Wikidata when the helper isn't used. Nothing about you or your library is sent.
 - The rating symbols are the BBFC's trademarks, used here only to show a title's rating. This project isn't connected to the BBFC, Jellyfin or any plugin author.
