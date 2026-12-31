@@ -60,7 +60,13 @@ Most apps on these devices ignore custom styling, so there is a companion theme 
 
 You need Moonfin 3.2 or newer. Upload the file on the Moonbase plugin's page in your Jellyfin dashboard, pick Matinee in the app, and say yes when it offers the theme's layout. It's a close relative, not a copy: the rating badges, undo button and animations are only in the web version.
 
-**Early version:** it passes Moonfin's own theme checker, but hasn't been tried on a real device yet.
+![Matinee in Moonfin on a TV and computer](screenshots/moonfin.png)
+
+![Matinee in Moonfin on a phone](screenshots/moonfin-phone.png)
+
+*Pictures show Moonfin's own sample library, with open films from Blender Studio and others.*
+
+**Early version:** it passes Moonfin's theme checker and has been tried in Moonfin 3.2's own preview at TV, computer and phone sizes, but not on a real device yet. Moonfin still says "Season" rather than "Series"; a theme can't change its wording.
 
 ## Good to know
 

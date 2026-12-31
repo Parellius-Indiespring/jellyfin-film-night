@@ -131,21 +131,23 @@
         "children": [
           {
             "type": "overlay",
-            "height": 0.92,
-            "gap": "large",
+            "height": 0.8,
+            "gap": "none",
             "children": [
               {
-                "block": "backdrop",
-                "scrim": "bottom"
-              },
-              {
-                "block": "title",
-                "align": "top"
+                "type": "column",
+                "align": "top",
+                "children": [
+                  {
+                    "block": "title",
+                    "align": "center"
+                  }
+                ]
               },
               {
                 "type": "column",
                 "align": "bottomStart",
-                "gap": "medium",
+                "gap": "small",
                 "children": [
                   "actions",
                   "info"
@@ -163,7 +165,7 @@
               },
               {
                 "type": "column",
-                "flex": 4,
+                "flex": 5,
                 "gap": "medium",
                 "children": [
                   "overview",
@@ -171,7 +173,8 @@
                   "facts"
                 ]
               }
-            ]
+            ],
+            "surface": "card"
           },
           "episodes",
           "cast",
@@ -194,21 +197,23 @@
         "children": [
           {
             "type": "overlay",
-            "height": 0.95,
-            "gap": "large",
+            "height": 0.78,
+            "gap": "none",
             "children": [
               {
-                "block": "backdrop",
-                "scrim": "bottom"
-              },
-              {
-                "block": "title",
-                "align": "top"
+                "type": "column",
+                "align": "top",
+                "children": [
+                  {
+                    "block": "title",
+                    "align": "center"
+                  }
+                ]
               },
               {
                 "type": "column",
                 "align": "bottomStart",
-                "gap": "medium",
+                "gap": "small",
                 "children": [
                   "actions",
                   "info"
@@ -226,7 +231,7 @@
               },
               {
                 "type": "column",
-                "flex": 4,
+                "flex": 5,
                 "gap": "medium",
                 "children": [
                   "overview",
@@ -234,7 +239,8 @@
                   "facts"
                 ]
               }
-            ]
+            ],
+            "surface": "card"
           },
           "episodes",
           "cast",
@@ -257,21 +263,23 @@
         "children": [
           {
             "type": "overlay",
-            "height": 0.92,
-            "gap": "large",
+            "height": 0.84,
+            "gap": "none",
             "children": [
               {
-                "block": "backdrop",
-                "scrim": "bottom"
-              },
-              {
-                "block": "title",
-                "align": "top"
+                "type": "column",
+                "align": "top",
+                "children": [
+                  {
+                    "block": "title",
+                    "align": "center"
+                  }
+                ]
               },
               {
                 "type": "column",
                 "align": "bottomStart",
-                "gap": "medium",
+                "gap": "small",
                 "children": [
                   "actions",
                   "info"
@@ -289,7 +297,7 @@
               },
               {
                 "type": "column",
-                "flex": 4,
+                "flex": 5,
                 "gap": "medium",
                 "children": [
                   "overview",
@@ -297,7 +305,8 @@
                   "facts"
                 ]
               }
-            ]
+            ],
+            "surface": "card"
           },
           "episodes",
           "cast",
@@ -320,17 +329,18 @@
         "children": [
           {
             "type": "overlay",
-            "height": 0.6,
-            "gap": "medium",
+            "height": 0.5,
+            "gap": "none",
             "children": [
               {
-                "block": "backdrop",
-                "scrim": "bottom",
-                "position": "top"
-              },
-              {
-                "block": "title",
-                "align": "bottom"
+                "type": "column",
+                "align": "bottom",
+                "children": [
+                  {
+                    "block": "title",
+                    "align": "center"
+                  }
+                ]
               }
             ]
           },
@@ -342,7 +352,14 @@
             "block": "actions",
             "align": "center"
           },
-          "overview",
+          {
+            "type": "column",
+            "surface": "card",
+            "gap": "small",
+            "children": [
+              "overview"
+            ]
+          },
           "episodes",
           "tracks",
           "facts",
@@ -427,19 +444,39 @@
         "children": [
           {
             "block": "backdrop",
-            "scrim": "start"
+            "scrim": "bottom"
           },
           {
-            "type": "column",
+            "type": "row",
             "align": "bottomStart",
-            "gap": "small",
+            "gap": "large",
             "children": [
-              "logo",
-              "release",
-              "info",
-              "ratings",
-              "overview",
-              "buttons"
+              {
+                "type": "column",
+                "flex": 3,
+                "gap": "small",
+                "children": [
+                  "logo",
+                  {
+                    "type": "column",
+                    "surface": "card",
+                    "gap": "small",
+                    "children": [
+                      "info",
+                      "ratings",
+                      "overview"
+                    ]
+                  },
+                  "buttons"
+                ]
+              },
+              {
+                "type": "column",
+                "flex": 2,
+                "children": [
+                  "release"
+                ]
+              }
             ]
           },
           {
@@ -456,19 +493,39 @@
         "children": [
           {
             "block": "backdrop",
-            "scrim": "start"
+            "scrim": "bottom"
           },
           {
-            "type": "column",
+            "type": "row",
             "align": "bottomStart",
-            "gap": "small",
+            "gap": "large",
             "children": [
-              "logo",
-              "release",
-              "info",
-              "ratings",
-              "overview",
-              "buttons"
+              {
+                "type": "column",
+                "flex": 3,
+                "gap": "small",
+                "children": [
+                  "logo",
+                  {
+                    "type": "column",
+                    "surface": "card",
+                    "gap": "small",
+                    "children": [
+                      "info",
+                      "ratings",
+                      "overview"
+                    ]
+                  },
+                  "buttons"
+                ]
+              },
+              {
+                "type": "column",
+                "flex": 2,
+                "children": [
+                  "release"
+                ]
+              }
             ]
           },
           {
@@ -490,24 +547,49 @@
         "children": [
           {
             "block": "backdrop",
-            "scrim": "start"
+            "scrim": "bottom"
           },
           {
-            "type": "column",
+            "type": "row",
             "align": "bottomStart",
-            "gap": "small",
+            "gap": "large",
             "children": [
-              "logo",
-              "release",
-              "info",
-              "ratings",
-              "overview",
-              "buttons"
+              {
+                "type": "column",
+                "flex": 3,
+                "gap": "small",
+                "children": [
+                  "logo",
+                  {
+                    "type": "column",
+                    "surface": "card",
+                    "gap": "small",
+                    "children": [
+                      "info",
+                      "ratings",
+                      "overview"
+                    ]
+                  },
+                  "buttons"
+                ]
+              },
+              {
+                "type": "column",
+                "flex": 2,
+                "children": [
+                  "release"
+                ]
+              }
             ]
           },
           {
             "block": "dots",
             "style": "bars",
+            "align": "bottomEnd"
+          },
+          {
+            "block": "arrows",
+            "style": "pair",
             "align": "bottomEnd"
           }
         ]
@@ -536,12 +618,19 @@
                 "align": "center"
               },
               {
-                "block": "info",
-                "align": "center"
-              },
-              {
-                "block": "overview",
-                "align": "center"
+                "type": "column",
+                "surface": "card",
+                "gap": "small",
+                "children": [
+                  {
+                    "block": "info",
+                    "align": "center"
+                  },
+                  {
+                    "block": "overview",
+                    "align": "center"
+                  }
+                ]
               },
               {
                 "block": "buttons",
