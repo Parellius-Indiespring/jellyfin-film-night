@@ -1,4 +1,4 @@
-# Matinee for Jellyfin
+# Film Night for Jellyfin
 
 A calm, artwork-first look for Jellyfin that feels the same on the TV, on a computer and on a phone. Made in the UK, for UK households: BBFC-style age ratings and "Series 1", not "Season 1".
 
@@ -35,8 +35,8 @@ A calm, artwork-first look for Jellyfin that feels the same on the TV, on a comp
 You need **Jellyfin 12.4 or newer** and an API key (Dashboard > API Keys).
 
 ```bash
-git clone https://github.com/Parellius-Indiespring/jellyfin-matinee.git matinee
-cd matinee
+git clone https://github.com/Parellius-Indiespring/jellyfin-film-night.git film-night
+cd film-night
 python3 install.py --url http://YOUR-SERVER:8096
 ```
 
@@ -56,13 +56,13 @@ Then hard-refresh your browser, and close and reopen Jellyfin on TVs.
 
 ## Android TV, Fire TV, Apple TV, Roku and Samsung
 
-Most apps on these devices ignore custom styling, so there is a companion theme for [Moonfin](https://github.com/Moonfin-Client), a free, open-source set of Jellyfin apps: [`moonfin/matinee.theme.json`](moonfin/matinee.theme.json). It has the same colours, a tall artwork banner, the logo over the picture, and the details further down the page.
+Most apps on these devices ignore custom styling, so there is a companion theme for [Moonfin](https://github.com/Moonfin-Client), a free, open-source set of Jellyfin apps: [`moonfin/film_night.theme.json`](moonfin/film_night.theme.json). It has the same colours, a tall artwork banner, the logo over the picture, and the details further down the page.
 
-You need Moonfin 3.2 or newer. Upload the file on the Moonbase plugin's page in your Jellyfin dashboard, pick Matinee in the app, and say yes when it offers the theme's layout. It's a close relative, not a copy: the rating badges, undo button and animations are only in the web version.
+You need Moonfin 3.2 or newer. Upload the file on the Moonbase plugin's page in your Jellyfin dashboard, pick Film Night in the app, and say yes when it offers the theme's layout. It's a close relative, not a copy: the rating badges, undo button and animations are only in the web version.
 
-![Matinee in Moonfin on a TV and computer](screenshots/moonfin.png)
+![Film Night in Moonfin on a TV and computer](screenshots/moonfin.png)
 
-![Matinee in Moonfin on a phone](screenshots/moonfin-phone.png)
+![Film Night in Moonfin on a phone](screenshots/moonfin-phone.png)
 
 *Pictures show Moonfin's own sample library, with open films from Blender Studio and others.*
 
