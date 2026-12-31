@@ -579,6 +579,9 @@ html:not(.layout-mobile) .videoOsdBottom-maincontrols .buttons .btnPause:focus-v
 html.tv-lg .videoOsdBottom-maincontrols :is(.btnPip,.btnFullscreen){display:none!important;}
 .skip-button{padding:0 2vw!important;height:var(--fn-btn)!important;font-size:var(--fn-text)!important;font-weight:600!important;background:rgba(255,255,255,.92)!important;color:rgb(var(--fn-ink))!important;box-shadow:none!important;margin:0 var(--fn-pad) 0 auto!important;}
 .skip-button-container{bottom:30vh!important;}
+/* always dark on white: the base theme turns the text of any selected button white, and the TV selects this one as it appears */
+:is(#_,.skip-button),:is(#_,.skip-button):is(:focus,:hover,:active){color:rgb(var(--fn-ink))!important;background:rgba(255,255,255,.94)!important;}
+:is(#_,.skip-button) *{color:inherit!important;}
 .layout-tv .skip-button:focus{outline:var(--fn-line) solid #fff!important;outline-offset:.22vw!important;background:#fff!important;}
 /* pause screen */
 #pause-screen-overlay{background:rgb(var(--fn-ink))!important;animation:tvFade .5s ease-out;}
