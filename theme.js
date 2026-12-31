@@ -1,3 +1,10 @@
+/* The banner shows artwork only. Its own default is trailers on, and the server's "off" arrives in a later request, so a slow start could play one */
+(function(){
+  function off(){var c=window.slideshowPure&&window.slideshowPure.CONFIG;if(!c)return false;
+    try{Object.defineProperty(c,'enableTrailers',{get:function(){return false;},set:function(){},enumerable:true,configurable:true});}catch(e){c.enableTrailers=false;}
+    return true;}
+  if(!off()){var n=0,t=setInterval(function(){if(off()||++n>600)clearInterval(t);},50);}
+})();
 /* Home page on TV: predictable remote navigation for the banner */
 (function(){
   if(window.__tvHomeNav)return; window.__tvHomeNav=true;
@@ -549,4 +556,38 @@ var wheelAt=0;document.addEventListener('wheel',function(){wheelAt=Date.now();},
   function add(n){todo.push(n);if(!asked)asked=requestAnimationFrame(run);}
   new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')add(m.target);else [].forEach.call(m.addedNodes,add);});}).observe(document.documentElement,{childList:true,characterData:true,subtree:true});
   add(document.documentElement);
+})();
+/* Player and pause screen: the title logo, and which episode it is */
+(function(){
+  if(window.__tvPlayer)return;window.__tvPlayer=true;var root=document.documentElement;
+  if(/web0s|webos/i.test(navigator.userAgent))root.classList.add('tv-lg');
+  function episode(i){if(i.Type!=='Episode')return '';var a=[];
+    if(i.ParentIndexNumber===0)a.push('Special');else{if(i.ParentIndexNumber!=null)a.push('Series '+i.ParentIndexNumber);if(i.IndexNumber!=null)a.push('Episode '+i.IndexNumber);}
+    if(i.Name)a.push(i.Name);return a.join(' \u00b7 ');}
+  var items={};
+  /* what is playing comes from the stream address; the pause screen only works it out once you pause */
+  function lookup(id){
+    if(items[id])return items[id].item;var api=window.ApiClient;if(!api)return null;var r=items[id]={item:null};
+    api.getItem(api.getCurrentUserId(),id).then(function(i){r.item=i;fill();}).catch(function(){setTimeout(function(){delete items[id];},10000);});return null;
+  }
+  function logoOf(i){var own=i.ImageTags&&i.ImageTags.Logo,id=own?i.Id:i.ParentLogoItemId,tag=own||i.ParentLogoImageTag;
+    return id&&tag?window.ApiClient.getScaledImageUrl(id,{type:'Logo',tag:tag,maxWidth:900}):'';}
+  function fill(){
+    var o=document.querySelector('#videoOsdPage:not(.hide) .osdControls'),v=o&&document.querySelector('.videoPlayerContainer video');
+    if(!v){root.classList.remove('tv-osd-named');return;}
+    var p=window.JellyfinEnhanced&&window.JellyfinEnhanced.pauseScreenInstance,m=/\/Videos\/([0-9a-f-]{32,36})\//i.exec(v.currentSrc||v.src||''),
+        id=m?m[1].replace(/-/g,'').toLowerCase():p&&p.readyItemId,i=id&&lookup(id),t=o.querySelector('.tv-osd-title');
+    if(!i){if(t)t.remove();root.classList.remove('tv-osd-named');return;}
+    var name=i.SeriesName||i.Name||'',ep=episode(i);
+    if(!t){t=document.createElement('div');t.className='tv-osd-title';o.insertBefore(t,o.firstChild);}
+    if(t.dataset.key!==id){t.dataset.key=id;t.textContent='';
+      var u=logoOf(i),h=document.createElement(u?'img':'b'),e=document.createElement('span');
+      if(u){h.alt=name;h.onerror=function(){var b=document.createElement('b');b.textContent=name;h.replaceWith(b);};h.src=u;}else h.textContent=name;
+      e.textContent=ep;t.appendChild(h);t.appendChild(e);}
+    root.classList.add('tv-osd-named');
+    var q=document.getElementById('tv-pause-ep'),d=p&&p.overlayDetails;
+    if(!q&&d&&d.parentNode){q=document.createElement('div');q.id='tv-pause-ep';d.parentNode.insertBefore(q,d);}
+    if(q){var logo=p.overlayLogo&&p.overlayLogo.getAttribute('src'),x=logo?ep:name+(ep?' \u00b7 '+ep:'');if(q.textContent!==x)q.textContent=x;q.classList.toggle('big',!logo);}
+  }
+  setInterval(fill,700);document.addEventListener('je:pause-screen-shown',fill);
 })();

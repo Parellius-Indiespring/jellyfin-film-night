@@ -530,3 +530,100 @@ html.layout-mobile{--slideshow-content-top:83svh!important;--slideshow-height:97
 .layout-mobile #indexPage .homeSectionsContainer{margin-top:calc(var(--slideshow-content-top) - var(--slideshow-page-offset,0px) - 30px)!important;}
 /* phones: a faint shade behind the Home top bar, so its icons stay clear on bright pictures */
 .layout-mobile.ph-art:has(#indexPage:not(.hide)) .MuiAppBar-root::after{content:"";position:absolute;inset:0 0 -44px;z-index:-1;pointer-events:none;background:linear-gradient(rgb(8 12 24/.5),rgb(8 12 24/.3) 45%,rgb(8 12 24/.1) 78%,transparent);}
+/* The banner never makes room for a trailer: artwork stays full width */
+#slides-container .video-container{display:none!important;}
+#slides-container .backdrop.with-video{width:100%!important;}
+#slides-container .plot-container.with-video{width:auto!important;}
+/* ===== Player controls and pause screen, matching the home banner ===== */
+:root{--fn-pad:3.3vw;--fn-ink:10,14,24;--fn-btn:3.4vw;--fn-icon:1.75vw;--fn-text:1.15vw;--fn-line:.17vw;--fn-logo-w:24vw;--fn-logo-h:11vh;}
+.layout-desktop{--fn-btn:clamp(40px,3.4vw,60px);--fn-icon:clamp(22px,1.75vw,32px);--fn-text:clamp(14px,1.15vw,22px);--fn-line:2px;}
+.layout-mobile{--fn-pad:18px;--fn-btn:46px;--fn-icon:25px;--fn-text:14px;--fn-line:2px;--fn-logo-w:46vw;--fn-logo-h:56px;}
+/* player: soft navy fades instead of black */
+.videoOsdBottom.videoOsdBottom-maincontrols{background:linear-gradient(0deg,rgba(var(--fn-ink),.95) 0,rgba(var(--fn-ink),.72) 38%,rgba(var(--fn-ink),0) 100%)!important;padding:16vh var(--fn-pad) max(env(safe-area-inset-bottom),4vh)!important;}
+.skinHeader-withBackground.osdHeader{background:linear-gradient(180deg,rgba(var(--fn-ink),.8),rgba(var(--fn-ink),0))!important;padding-left:calc(var(--fn-pad) - .8em)!important;padding-right:calc(var(--fn-pad) - .8em)!important;box-sizing:border-box;}
+.osdHeader #randomItemButtonContainer,.osdHeader .headerSyncButton,.videoOsd-appBar button[aria-label="SyncPlay"]{display:none!important;}
+.videoOsdBottom-maincontrols .osdControls{flex-direction:column!important;padding:0!important;gap:1.2vh;pointer-events:none!important;}
+.videoOsdBottom-maincontrols .osdControls>.flex,.videoOsdBottom-maincontrols .osdControls>.buttons{pointer-events:auto;}
+.videoOsdBottom-maincontrols .osdMainTextContainer:not(:has(.osdMediaStatus:not(.hide))){display:none;}
+/* title logo above the bar; the text title at the top is only kept when there is nothing better */
+.tv-osd-title{align-self:flex-start;max-width:70vw;margin-bottom:.6vh;pointer-events:none;}
+.tv-osd-title img{display:block;max-width:var(--fn-logo-w);max-height:var(--fn-logo-h);object-fit:contain;object-position:left bottom;filter:drop-shadow(0 .1vw .6vw rgba(0,0,0,.45));}
+.tv-osd-title b{display:block;font-size:calc(var(--fn-text)*2.1);font-weight:700;line-height:1.15;}
+.tv-osd-title span,#tv-pause-ep{display:block;font-size:var(--fn-text);font-weight:500;color:rgba(255,255,255,.88);}
+.tv-osd-title span{margin-top:1vh;}
+.tv-osd-title span:empty,#tv-pause-ep:empty{display:none;}
+html.tv-osd-named .osdHeader .pageTitle,html.tv-osd-named .videoOsd-appBar>p{visibility:hidden;}
+/* seek bar */
+.videoOsdBottom-maincontrols .osdPositionText,.videoOsdBottom-maincontrols .osdDurationText,.osdHeader .currentTimeText,.videoOsdBottom-maincontrols .osdTimeText{font-size:var(--fn-text)!important;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.88)!important;}
+.videoOsdBottom-maincontrols :is(.osdPositionText,.osdDurationText){padding:0!important;}
+.videoOsdBottom-maincontrols .osdPositionText{margin:0 1vw 0 0!important;}
+.videoOsdBottom-maincontrols .osdDurationText{margin:0 0 0 1vw!important;}
+.videoOsdBottom-maincontrols .mdl-slider-background-flex{background:rgba(255,255,255,.24)!important;}
+.videoOsdBottom-maincontrols .mdl-slider-background-lower{background:#fff!important;}
+.videoOsdBottom-maincontrols .mdl-slider-background-upper{background:rgba(255,255,255,.22)!important;}
+.videoOsdBottom-maincontrols .sliderMarker{opacity:.45;}
+/* buttons: round, with the banner's white Play and focus ring */
+.videoOsdBottom-maincontrols .buttons{padding:0!important;gap:.35vw;align-items:center;}
+.videoOsdBottom-maincontrols .buttons>div[dir]{display:flex;align-items:center;gap:.35vw;}
+.videoOsdBottom-maincontrols .buttons button{width:var(--fn-btn)!important;height:var(--fn-btn)!important;min-width:0!important;padding:0!important;margin:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#fff!important;font-size:1em!important;transition:background-color .2s ease,transform .2s cubic-bezier(.22,.8,.3,1)!important;}
+.videoOsdBottom-maincontrols .buttons button.hide{display:none!important;}
+.videoOsdBottom-maincontrols .buttons button .material-icons{font-size:var(--fn-icon)!important;line-height:1!important;width:auto!important;height:auto!important;}
+.videoOsdBottom-maincontrols .buttons button:hover{background:rgba(255,255,255,.14)!important;}
+.videoOsdBottom-maincontrols .buttons .btnPause{background:rgba(255,255,255,.9)!important;color:rgb(var(--fn-ink))!important;margin:0 .6vw!important;}
+.videoOsdBottom-maincontrols .buttons .btnPause .material-icons{color:rgb(var(--fn-ink))!important;}
+.videoOsdBottom-maincontrols .buttons .btnPause:hover{background:#fff!important;}
+html:not(.layout-mobile) .videoOsdBottom-maincontrols .buttons button:focus-visible,.layout-tv .videoOsdBottom-maincontrols .buttons button:focus{background:rgba(255,255,255,.18)!important;outline:var(--fn-line) solid #fff!important;outline-offset:.22vw!important;box-shadow:none!important;transform:scale(1.05);}
+html:not(.layout-mobile) .videoOsdBottom-maincontrols .buttons .btnPause:focus-visible,.layout-tv .videoOsdBottom-maincontrols .buttons .btnPause:focus{background:#fff!important;}
+.videoOsdBottom-maincontrols .btnUserRating[data-isfavorite="true"] .material-icons{color:#ff5a6e!important;}
+.videoOsdBottom-maincontrols #je-osd-rating-container{display:none!important;}
+html.tv-lg .videoOsdBottom-maincontrols :is(.btnPip,.btnFullscreen){display:none!important;}
+.skip-button{padding:0 2vw!important;height:var(--fn-btn)!important;font-size:var(--fn-text)!important;font-weight:600!important;background:rgba(255,255,255,.92)!important;color:rgb(var(--fn-ink))!important;box-shadow:none!important;margin:0 var(--fn-pad) 0 auto!important;}
+.skip-button-container{bottom:30vh!important;}
+.layout-tv .skip-button:focus{outline:var(--fn-line) solid #fff!important;outline-offset:.22vw!important;background:#fff!important;}
+/* pause screen */
+#pause-screen-overlay{background:rgb(var(--fn-ink))!important;animation:tvFade .5s ease-out;}
+#pause-screen-content{display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start;box-sizing:border-box;padding:0 var(--fn-pad) 6vh!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:hidden;}
+#pause-screen-backdrop{opacity:1!important;background-position:center 22%!important;animation:tvPauseDim 6s ease 90s forwards;}
+@keyframes tvPauseDim{to{opacity:.45;}}
+#pause-screen-content::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--fn-ink),.88) 0,rgba(var(--fn-ink),.58) 35%,rgba(var(--fn-ink),.08) 72%),linear-gradient(0deg,rgb(var(--fn-ink)) 0,rgba(var(--fn-ink),.82) 16%,rgba(var(--fn-ink),0) 52%);}
+#pause-screen-content{isolation:isolate;}
+#pause-screen-backdrop{z-index:-2;}#pause-screen-content::before{z-index:-1;}
+#pause-screen-logo,#pause-screen-details,#pause-screen-plot,#pause-screen-progress-wrap{position:static!important;transform:none!important;flex:none;}
+#pause-screen-logo{width:36vw!important;height:18vh!important;max-width:36vw!important;max-height:18vh!important;object-fit:contain!important;object-position:left bottom!important;margin-bottom:2.4vh;}
+#tv-pause-ep{font-size:calc(var(--fn-text)*1.15);font-weight:600;color:#fff;margin-bottom:1.3vh;}
+#tv-pause-ep.big{font-size:calc(var(--fn-text)*2.4);font-weight:700;}
+#pause-screen-details{gap:0!important;align-items:center;font-family:"IBM Plex Mono",ui-monospace,"Archivo Narrow",monospace;font-size:var(--fn-text)!important;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums;margin-bottom:1.6vh;}
+#pause-screen-details>span{margin:0!important;padding:0!important;line-height:1;align-self:center!important;position:static!important;translate:none!important;transform:none!important;inset:auto!important;}
+#pause-screen-details>span+span{margin-left:calc(var(--fn-text)*.85)!important;}
+#pause-screen-details>span+span:not(.mediaInfoOfficialRating){border-left:1px solid rgba(255,255,255,.3);padding-left:calc(var(--fn-text)*.85)!important;}
+.layout-desktop #pause-screen-details>.mediaInfoOfficialRating{padding:.2em .45em!important;}
+#pause-screen-plot{width:auto!important;max-width:46vw!important;height:auto!important;font-size:calc(var(--fn-text)*1.05)!important;line-height:1.45!important;color:rgba(255,255,255,.88);display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden!important;}
+#pause-screen-progress-wrap{width:100%!important;margin-top:4.5vh;}
+#pause-screen-progress-bar{height:max(4px,.3vw)!important;background:rgba(255,255,255,.24)!important;}
+#pause-screen-progress-bar>span{background:#fff!important;border-radius:999px;}
+#pause-screen-progress-meta{justify-content:space-between;margin-top:1.2vh!important;font-size:var(--fn-text)!important;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75);opacity:1!important;}
+#pause-screen-progress-meta span::before,#pause-screen-progress-meta span::after{content:none!important;}
+#pause-screen-progress-meta .progress-percentage,#pause-screen-disc{display:none!important;}
+#pause-screen-close-btn{top:2.6vh!important;right:var(--fn-pad)!important;width:var(--fn-btn)!important;height:var(--fn-btn)!important;font-size:var(--fn-icon)!important;line-height:1;background:rgba(var(--fn-ink),.45)!important;border:1px solid rgba(255,255,255,.3)!important;transition:opacity .25s ease,background-color .2s ease!important;}
+.layout-tv body.mouseIdle #pause-screen-close-btn:not(:focus),.layout-tv.pause-screen-active body.mouseIdle .osdHeader .headerBackButton{opacity:0!important;}
+#pause-screen-close-btn:is(:focus-visible,:hover){background:rgba(255,255,255,.18)!important;}
+.layout-tv #pause-screen-close-btn:focus{outline:var(--fn-line) solid #fff!important;outline-offset:.22vw!important;background:rgba(255,255,255,.18)!important;}
+html.pause-screen-active .skinHeader.osdHeader{width:auto!important;right:auto!important;min-width:0!important;}
+/* phones */
+.layout-mobile .videoOsdBottom-maincontrols .osdControls{gap:8px;}
+.layout-mobile .skip-button{padding:0 20px!important;}
+@media (orientation:portrait){
+.layout-mobile .videoOsdBottom-maincontrols .buttons{flex-wrap:wrap;justify-content:center;gap:4px;}
+.layout-mobile .videoOsdBottom-maincontrols .buttons>div[dir]{flex:1 0 100%;justify-content:center;gap:16px;margin-bottom:4px;}
+.layout-mobile .videoOsdBottom-maincontrols .btnPause{width:60px!important;height:60px!important;}
+.layout-mobile .videoOsdBottom-maincontrols .btnPause .material-icons{font-size:34px!important;}
+.layout-mobile .videoOsdBottom-maincontrols .osdTimeText{display:none!important;}
+.layout-mobile #pause-screen-content{align-items:center;padding-bottom:max(env(safe-area-inset-bottom),5vh)!important;}
+.layout-mobile #pause-screen-logo{width:66vw!important;max-width:66vw!important;height:auto!important;max-height:16vh!important;object-position:center bottom!important;}
+.layout-mobile #pause-screen-content::before{background:linear-gradient(0deg,rgb(var(--fn-ink)) 0,rgba(var(--fn-ink),.94) 34%,rgba(var(--fn-ink),0) 72%);}
+.layout-mobile #pause-screen-plot{max-width:none!important;text-align:center;}
+.layout-mobile #tv-pause-ep{text-align:center;}
+.layout-mobile #pause-screen-progress-wrap{margin-top:3vh;}
+}
+@media (orientation:landscape){.layout-mobile #pause-screen-logo{width:30vw!important;height:20vh!important;margin-bottom:8px;}.layout-mobile #pause-screen-plot{-webkit-line-clamp:2;}.layout-mobile #pause-screen-progress-wrap{margin-top:14px;}.layout-mobile .videoOsdBottom.videoOsdBottom-maincontrols{padding-bottom:12px!important;}}
+@media (prefers-reduced-motion:reduce){#pause-screen-overlay{animation:none;}}
