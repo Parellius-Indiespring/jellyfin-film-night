@@ -1,0 +1,12 @@
+# Optional helper: actor posters from TMDB and the storage bar. Keep it on your home network.
+services:
+  jellyfin-theme-helper:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports: ["8097:80"]
+    command: ["sh", "/disk-loop.sh"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./tmdb.conf:/etc/nginx/tmdb.conf:ro
+      - ./disk-loop.sh:/disk-loop.sh:ro
+      - /path/to/your/media:/media:ro
