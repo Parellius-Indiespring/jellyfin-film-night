@@ -18,6 +18,10 @@ A calm, artwork-first look for Jellyfin that feels the same on the TV, on a comp
 
 ![Home, a film, a show and an actor on a phone](screenshots/phone.png)
 
+**Phone: Home rows, the library, and further down film, actor and search pages**
+
+![Home rows, film library, cast, an actor and search on a phone](screenshots/phone-more.png)
+
 ## What you get
 
 - **TV:** predictable remote control navigation, a banner that never jumps, details below the fold, no flashing or settling as pages load.
