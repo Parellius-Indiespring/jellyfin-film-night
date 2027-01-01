@@ -643,3 +643,46 @@ html.pause-screen-active .skinHeader.osdHeader{width:auto!important;right:auto!i
 .layout-tv :is(#_,.upNextDialog-button):focus,:is(#_,.upNextDialog-button):focus-visible{outline:var(--fn-line) solid #fff!important;outline-offset:.22vw!important;}
 .layout-mobile .upNextContainer.upNextContainer{left:var(--fn-pad)!important;max-width:420px!important;margin-left:auto!important;bottom:calc(150px + env(safe-area-inset-bottom))!important;}
 @media (orientation:landscape){.layout-mobile .upNextContainer.upNextContainer{left:auto!important;bottom:110px!important;}}
+
+/* Episode pages: the episode's own picture, with its title and description beside it */
+.layout-tv #itemDetailPage.tv-film.tv-episode .detailPagePrimaryContainer{grid-template-columns:36vw minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto auto minmax(0,1fr) 13vh auto;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .detailPagePrimaryContainer::before{grid-area:1/1/6/2;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .infoWrapper>:is(.nameContainer,.detailLogo,.detailLogo:not(.hide)){display:none!important;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .detailPagePrimaryContainer>.detailImageContainer{display:none!important;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .ep-head{grid-area:2/1/3/2;width:100%;min-width:0;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .mainDetailButtons{grid-area:3/1/4/2;margin:3.4vh 0 2.8vh!important;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .infoWrapper>.itemMiscInfo-primary{grid-area:4/1/5/2;flex-wrap:wrap!important;row-gap:1vh!important;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .tv-more{grid-area:5/1/6/3;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .tv-side{grid-area:7/1/8/3;}
+.layout-tv #itemDetailPage.tv-film.tv-episode:not(.ep-long) .tv-about{display:none!important;}
+.layout-tv .ep-head .ep-show{display:block;width:fit-content;max-width:100%;color:#fff;text-decoration:none;font-size:1.7vw;font-weight:600;margin:0 0 3.4vh;border-radius:.4vw;}
+.layout-tv .ep-head .ep-show img{display:block;max-width:15vw;max-height:9vh;object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 8px rgb(0 0 0/.45));}
+.layout-tv .ep-head .ep-which{display:block;width:fit-content;color:rgb(255 255 255/.78);text-decoration:none;font-size:1.3vw;font-weight:500;line-height:1.3;border-radius:.3vw;}
+.layout-tv .ep-head a:focus{outline:.17vw solid #fff!important;outline-offset:.5vw;color:#fff;}
+.layout-tv .ep-head .ep-title{margin:.8vh 0 0!important;padding:0!important;color:#fff;font-size:3.5vw!important;font-weight:700!important;line-height:1.1!important;letter-spacing:-.01em;text-wrap:balance;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;padding-bottom:.08em!important;text-shadow:0 2px 12px rgb(0 0 0/.35);}
+.layout-tv .ep-head .ep-text{margin:2.2vh 0 0!important;color:rgb(255 255 255/.88);font-size:1.3vw;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .tv-hero{position:absolute;top:calc(50vh - 14.4vw);left:auto;right:3.3vw;width:51.2vw;height:28.8vw;z-index:2;border-radius:1vw;-webkit-mask-image:none;mask-image:none;box-shadow:0 1.6vw 4.5vw rgb(0 0 0/.5);}
+.layout-tv #itemDetailPage.tv-film.tv-episode .tv-hero::before{display:none;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .tv-hero::after{background:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.14);}
+.layout-tv #itemDetailPage.tv-film.tv-episode .tv-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3.3vw;align-items:start;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .tv-side>*{grid-column:1/-1;min-width:0;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .tv-side>:is(.trackSelections,.itemDetailsGroup){grid-column:auto;width:100%!important;max-width:none!important;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .tv-side>.trackSelections.hide{display:none!important;}
+.layout-tv #itemDetailPage.tv-film.tv-episode.tv-below .tv-hero.on{opacity:1;}
+.layout-tv #itemDetailPage.tv-film.tv-episode .tv-soft{opacity:.34;}
+.layout-tv #itemDetailPage.tv-film.tv-episode.tv-below .tv-soft{opacity:.26;}
+.layout-tv.tv-pc #itemDetailPage.tv-film.tv-episode .tv-hero{pointer-events:auto;cursor:pointer;}
+/* phones */
+.layout-mobile #itemDetailPage.ph-episode :is(.nameContainer,.detailLogo){display:none!important;}
+.layout-mobile #itemDetailPage.ph-still .detailImageContainer{display:none!important;}
+.layout-mobile #itemDetailPage.ph-still .itemBackdrop{background-image:var(--still)!important;background-size:cover!important;background-position:center!important;height:78vw!important;-webkit-mask-image:linear-gradient(#000 72%,transparent)!important;mask-image:linear-gradient(#000 72%,transparent)!important;}
+.layout-mobile #itemDetailPage.ph-still .detailRibbon{display:block!important;min-height:0!important;height:auto!important;margin-top:0!important;padding-top:0!important;}
+.layout-mobile #itemDetailPage.ph-still .infoWrapper{min-height:0!important;margin-top:0!important;padding-top:8px!important;}
+.layout-mobile .ep-head{box-sizing:border-box;width:100%;padding:0 13px;text-align:center;}
+.layout-mobile .ep-head a{color:inherit;text-decoration:none;}
+.layout-mobile .ep-head .ep-show{display:block;font-size:17px;font-weight:600;color:#fff;margin:0 0 14px;}
+.layout-mobile .ep-head .ep-show img{display:block;margin:0 auto;max-width:150px;max-height:54px;object-fit:contain;}
+.layout-mobile .ep-head .ep-which{display:block;font-size:14px;font-weight:500;color:rgb(255 255 255/.72);}
+.layout-mobile .ep-head .ep-title{margin:4px 0 6px!important;color:#fff;font-size:29px!important;font-weight:700!important;line-height:1.15!important;text-wrap:balance;}
+.layout-mobile .ep-head .ep-text{display:none;}
+.layout-tv .ep-head .ep-title.long{font-size:2.5vw!important;line-height:1.16!important;-webkit-line-clamp:4;}
