@@ -37,7 +37,8 @@ A calm, artwork-first look for Jellyfin that feels the same on the TV, on a comp
 - **TV:** predictable remote control navigation, a banner that never jumps, details below the fold, no flashing or settling as pages load.
 - **Computer:** the TV layout by itself, plus a top bar and row arrows for the mouse. Choose Desktop under Settings > Display to opt out.
 - **Phone and foldables:** full-bleed artwork, a banner you can swipe, series buttons, big episode rows, proper actor pages, menus that slide up from the bottom.
-- **Episode pages:** the episode's own picture, title and description up front, so they don't look like the series page.
+- **Episode pages:** the episode's own picture, title and description up front, so they don't look like the series page. You can see how far through you are and what comes next.
+- **A tidy information line:** dates written out, UK age ratings on episodes too, and the language only when there's no English.
 - **Player and pause screen:** the title logo and a clean set of controls while you watch. Pause for a moment and you get full-screen artwork, which episode it is and how long is left. The "Next episode" box matches too.
 - **No surprise trailers:** the home banner only ever shows artwork.
 - **Requests:** if you use Seerr through Jellyfin Enhanced, request pages match, quality is one tap, and a request can be undone for 7 seconds.

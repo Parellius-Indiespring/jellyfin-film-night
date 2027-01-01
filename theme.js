@@ -619,3 +619,54 @@ var wheelAt=0;document.addEventListener('wheel',function(){wheelAt=Date.now();},
     if(m)t.textContent=m[1]+'\nSeries '+(+m[2])+' \u00b7 Episode '+(+m[3])+' \u00b7 '+m[4];}
   setInterval(function(){fill();next();},700);document.addEventListener('je:pause-screen-shown',fill);
 })();
+/* Film, show and episode pages: a tidier information line, and on episodes how far you have got */
+(function(){
+  if(window.__tvInfo)return;window.__tvInfo=true;
+  var root=document.documentElement,items={},lined='',since='',from=0,used=0;
+  function get(id){
+    var r=items[id],api=window.ApiClient;if(r)return r.item;if(!api)return null;r=items[id]={item:null};
+    api.getItem(api.getCurrentUserId(),id).then(function(i){r.item=i;run();},function(){setTimeout(function(){delete items[id];},8000);});return null;
+  }
+  function left(t){var m=Math.max(1,Math.round(t/6e8)),h=Math.floor(m/60);return (h?h+'h'+(m%60?' '+m%60+'m':''):m+(m===1?' minute':' minutes'))+' left';}
+  function line(p,i){
+    var l=p.querySelector('.itemMiscInfo-primary');if(!l)return;
+    [].forEach.call(l.children,function(e){
+      if(e.children.length)return;var t=e.textContent.trim();
+      if(i.Type==='Episode'&&i.PremiereDate&&/^\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,4}$/.test(t))e.textContent=new Date(i.PremiereDate).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+      else if(/^\d+h 0m$/.test(t))e.textContent=t.replace(' 0m','');
+    });
+    /* the language is only worth a mention when there is no English */
+    var a=l.querySelector('.mediaInfoItem-audioLanguage');
+    if(a){var all=[].slice.call(a.querySelectorAll('.audio-language-item')),en=!all.length||all.some(function(x){return /^en/i.test(x.dataset.lang||'')||/english/i.test(x.dataset.langName||'');});if(a.classList.contains('lang-en')!==en)a.classList.toggle('lang-en',en);}
+    /* episodes carry no age rating of their own, so show the one their show has */
+    if(i.Type==='Episode'&&i.SeriesId&&!i.OfficialRating&&!l.querySelector('.mediaInfoOfficialRating')&&l.children.length){var s=get(i.SeriesId);
+      if(s&&s.OfficialRating){var c=document.createElement('div');c.className='mediaInfoItem mediaInfoText mediaInfoOfficialRating';c.textContent=s.OfficialRating;l.insertBefore(c,l.querySelector('.starRatingContainer,.endsAt'));}}
+  }
+  function progress(p,i){
+    var ep=i.Type==='Episode',d=i.UserData||{},pos=ep&&d.PlaybackPositionTicks||0,all=i.RunTimeTicks||0,on=pos>0&&all>pos,box=p.querySelector('.infoWrapper'),h=p.querySelector('.tv-hero'),e=p.querySelector('.ep-left');
+    if(!on){if(e)e.remove();}else if(box){
+      if(!e){e=document.createElement('div');e.className='ep-left';e.innerHTML='<i><b></b></i><span></span>';box.appendChild(e);}
+      var t=left(all-pos);if(e.lastChild.textContent!==t)e.lastChild.textContent=t;e.querySelector('b').style.width=Math.max(2,pos/all*100)+'%';
+    }
+    if(!h)return;var b=h.querySelector('.ep-bar'),w=h.querySelector('.ep-seen'),k=p.querySelector('.btnPlaystate'),seen=ep&&(k&&k.hasAttribute('data-played')?k.getAttribute('data-played')==='true':!!d.Played);
+    if(!on){if(b)b.remove();}else{if(!b){b=document.createElement('div');b.className='ep-bar';b.appendChild(document.createElement('b'));h.appendChild(b);}b.firstChild.style.width=Math.max(2,pos/all*100)+'%';}
+    if(!seen){if(w)w.remove();}else if(!w){w=document.createElement('div');w.className='ep-seen';w.innerHTML='<span class="material-icons check" aria-hidden="true"></span>Watched';h.appendChild(w);}
+  }
+  /* "More from Series 2" starts at this episode, in line with its heading, so the next ones follow on */
+  function align(p,id){
+    if(lined===id)return;var s=p.querySelector('.detailPageSecondaryContainer [class*="moreFromSeas"]'),c=s&&s.querySelector('.card[data-id="'+id+'"]'),x=c&&c.closest('.emby-scroller'),h=s&&s.querySelector('h2');
+    if(!c||!x||!c.offsetWidth)return;if(since!==id){since=id;from=Date.now();}
+    /* Jellyfin centres the row itself a moment later, so keep it in place briefly, unless it is being used */
+    if(Date.now()-from>5000||used>from||s.contains(document.activeElement)){lined=id;return;}
+    var at=(c.querySelector('.cardScalable')||c).getBoundingClientRect().left-h.getBoundingClientRect().left;if(Math.abs(at)>1)x.scrollTo({left:x.scrollLeft+at,behavior:'instant'});
+  }
+  ['touchstart','wheel','pointerdown'].forEach(function(n){window.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('.emby-scroller'))used=Date.now();},{passive:true,capture:true});});
+  function run(){
+    var m=/^#\/details.*[?&]id=([0-9a-f]{32})/i.exec(location.hash),p=m&&document.querySelector('#itemDetailPage:not(.hide)');if(!p){lined=since='';return;}
+    var id=m[1].toLowerCase(),i=get(id);if(!i||!/^(Movie|Series|Season|Episode|Video)$/.test(i.Type))return;
+    line(p,i);progress(p,i);if(i.Type==='Episode')align(p,id);
+  }
+  /* look again after watching something, as how far you have got will have changed */
+  document.addEventListener('viewshow',function(){items={};lined=since='';setTimeout(run,50);});
+  setInterval(function(){if(!document.hidden)run();},300);
+})();
