@@ -807,3 +807,28 @@ var wheelAt=0;document.addEventListener('wheel',function(){wheelAt=Date.now();},
   window.addEventListener('popstate',function(){back=Date.now();});
   setInterval(function(){if(!document.hidden)run();},250);
 })();
+/* Home banner: Play starts the title right here. The banner's own button asks the server to send a message back to this device, which often never arrives on phones */
+(function(){
+  if(window.__tvBannerPlay)return;window.__tvBannerPlay=true;
+  var busy=0;
+  function play(i){
+    var pos=i.UserData&&i.UserData.PlaybackPositionTicks||0,act=pos>0?'resume':'play',h=document.querySelector('.banner-play .itemsContainer');
+    h.innerHTML='<div data-id="'+i.Id+'" data-serverid="'+i.ServerId+'" data-type="'+i.Type+'" data-mediatype="Video" data-isfolder="'+!!i.IsFolder+'" data-positionticks="'+pos+'"><button type="button" class="itemAction" data-action="'+act+'" data-positionticks="'+pos+'"></button></div>';
+    h.querySelector('.itemAction').click();
+  }
+  /* made in advance: Jellyfin needs a moment to wire it up */
+  setInterval(function(){
+    if(document.querySelector('.banner-play')||!document.querySelector('#slides-container .slide'))return;
+    var h=document.createElement('div');h.className='banner-play';h.hidden=true;h.innerHTML='<div is="emby-itemscontainer" class="itemsContainer"></div>';document.body.appendChild(h);
+  },300);
+  window.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('#slides-container .play-button'),s=b&&b.closest('.slide'),id=s&&s.getAttribute('data-item-id'),api=window.ApiClient;
+    if(!id||!api||!document.querySelector('.banner-play'))return;e.preventDefault();e.stopImmediatePropagation();
+    if(Date.now()-busy<1500)return;busy=Date.now();var u=api.getCurrentUserId();
+    api.getItem(u,id).then(function(i){
+      if(i.Type!=='Series')return i;
+      /* a show carries on from the next episode, as it does on its own page */
+      return api.getNextUpEpisodes({SeriesId:id,UserId:u,Limit:1,EnableResumable:true}).then(function(r){return r.Items[0]||i;},function(){return i;});
+    }).then(play).catch(function(){busy=0;});
+  },true);
+})();
