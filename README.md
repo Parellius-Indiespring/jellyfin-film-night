@@ -14,7 +14,7 @@ A calm, artwork-first look for Jellyfin, with consistency and polish across TV, 
 
 **Further down: cast, series, episodes and actors**
 
-![Cast, a show page, an episode list and an actor page](screenshots/details.png)
+![Cast, the episodes of a single-series show, an actor page, and a show with several series](screenshots/details.png)
 
 **Show pages**
 
