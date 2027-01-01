@@ -422,7 +422,8 @@ html.layout-mobile{--slideshow-content-top:83svh!important;--slideshow-height:97
 .layout-mobile #itemDetailPage.ph-season .detailLogo{height:90px!important;top:calc(36svh - 48px - 92px)!important;}
 .layout-mobile #itemDetailPage.ph-season .infoWrapper{min-height:0!important;margin-top:0!important;padding-top:0!important;}
 .layout-mobile #itemDetailPage.ph-season .detailRibbon{margin-top:0!important;padding-top:0!important;}
-.layout-mobile #itemDetailPage.ph-chips :is(.nameContainer,.itemMiscInfo-primary){display:none!important;}
+.layout-mobile #itemDetailPage.ph-chips .nameContainer{display:none!important;}
+.layout-mobile #itemDetailPage.ph-chips .itemMiscInfo-primary{justify-content:center!important;padding:0 0 10px!important;}
 .layout-mobile #itemDetailPage.ph-season .detailSectionContent:not(:has(.overview:not(:empty):not(.hide))){display:none!important;}
 .layout-mobile #itemDetailPage.ph-season #listChildrenCollapsible{margin-top:4px!important;}
 .layout-mobile .ph-seasons{position:relative;display:flex;gap:8px;overflow-x:auto;margin:18px -14px 6px;padding:2px 14px;scrollbar-width:none;}
@@ -701,3 +702,78 @@ html.pause-screen-active .skinHeader.osdHeader{width:auto!important;right:auto!i
 .layout-tv #itemDetailPage.tv-film .detailPageSecondaryContainer .emby-scroller>.itemsContainer{margin-left:-10px;}
 .layout-mobile #itemDetailPage [class*="moreFromSeas"] .emby-scroller{scroll-padding:0 3.3vw!important;}
 .layout-mobile #itemDetailPage [class*="moreFromSeas"] .emby-scroller .card{scroll-snap-align:start!important;}
+.layout-mobile #itemDetailPage.ph-season :is(.detailSectionContent,.overview-container,.overview){box-sizing:border-box!important;min-width:0!important;max-width:93.4vw!important;white-space:normal!important;}
+
+/* ===== Show pages: what Play will do, then series buttons with their episodes ===== */
+.layout-tv #itemDetailPage.tv-film.show-page .detailPagePrimaryContainer{grid-template-rows:minmax(0,1fr) auto auto auto 11vh 13vh auto auto;}
+.layout-tv #itemDetailPage.tv-film.show-page .show-eps{grid-area:7/1/8/3;width:100%;min-width:0;margin:0 0 7vh;}
+.layout-tv #itemDetailPage.tv-film.show-page .tv-side{grid-area:8/2/9/3;}
+.layout-tv #itemDetailPage.tv-film.show-page .detailPagePrimaryContainer>.detailImageContainer{grid-area:8/1/9/2;}
+#itemDetailPage.show-page :is(.nextUpSection,#listChildrenCollapsible,#childrenCollapsible){display:none!important;}
+.show-eps button{font-family:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.show-eps .itemsContainer{margin:0;padding:0;}
+.show-eps .se-play[hidden],.show-eps .se-all[hidden]{display:none!important;}
+.show-eps .se-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.show-eps .se-chips{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;}
+.show-eps :is(.se-chips,.se-row)::-webkit-scrollbar{display:none;}
+.show-eps .se-chip{flex:none;background:rgb(255 255 255/.1);color:#d1d5db;font-weight:600;white-space:nowrap;transition:background .2s ease,color .2s ease;}
+.show-eps .se-chip.on{background:#d5d8e0;color:#0f172a;}
+.show-eps .se-title{margin:0;font-weight:600;color:#fff;}
+.show-eps .se-more{flex:none;display:flex;}
+.show-eps .se-more button{display:flex;align-items:center;justify-content:center;border-radius:50%;color:rgb(255 255 255/.75);}
+.show-eps .se-open{display:block;width:100%;text-align:left;}
+.show-eps .se-pic{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;overflow:hidden;background:rgb(255 255 255/.07);}
+.show-eps .se-pic img{width:100%;height:100%;object-fit:cover;display:block;}
+.show-eps .se-tick{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#22c55e;color:#0b1220;font-weight:700;}
+.show-eps .se-bar{position:absolute;left:0;right:0;bottom:0;background:rgb(0 0 0/.55);}
+.show-eps .se-bar b,.show-next i b{display:block;height:100%;background:#fff;border-radius:0 1em 1em 0;}
+.show-eps .se-name{display:block;font-weight:600;color:#fff;overflow:hidden;}
+.show-eps .se-meta{display:block;color:rgb(255 255 255/.65);}
+/* TV and computer */
+.layout-tv .show-eps .se-chips{gap:.8vw;padding:.5vw 3.3vw;margin:0 -3.3vw 1.9vh;}
+.layout-tv .show-eps .se-chip{padding:.62vw 1.5vw;border-radius:2vw;font-size:1.15vw;line-height:1.35;}
+.layout-tv .show-eps .se-title{font-size:1.6vw;margin-right:.4vw;}
+.layout-tv .show-eps .se-more button{width:2.8vw;height:2.8vw;}
+.layout-tv .show-eps .se-more .material-icons{font-size:1.6vw;}
+.layout-tv .show-eps .se-row{display:flex;flex-wrap:nowrap;gap:1.5vw;overflow-x:auto;scrollbar-width:none;padding:.5vw 3.3vw 1vw;margin:0 -3.3vw;scroll-padding:0 3.3vw;}
+.layout-tv .show-eps .se-ep{flex:none;width:18.4vw;position:relative;}
+.layout-tv .show-eps .se-pic{border-radius:.8vw;}
+.layout-tv .show-eps .se-tick{top:.7vw;right:.7vw;width:1.6vw;height:1.6vw;font-size:1.15vw;}
+.layout-tv .show-eps .se-bar{height:.4vw;}
+.layout-tv .show-eps .se-name{margin-top:1vh;font-size:1.15vw;line-height:1.35;white-space:nowrap;text-overflow:ellipsis;}
+.layout-tv .show-eps .se-meta{font-size:1vw;line-height:1.4;}
+.layout-tv .show-eps .se-open{outline:none;}
+.layout-tv .show-eps .se-open:focus .se-pic{outline:.17vw solid #fff;outline-offset:.2vw;}
+.layout-tv .show-eps :is(.se-chip,.se-more button):focus{outline:.17vw solid #fff;outline-offset:.2vw;}
+.layout-tv .show-eps :is(.se-menu,.se-about,.se-all){display:none!important;}
+.layout-tv.tv-pc .show-eps .se-open:hover .se-pic img{filter:brightness(1.12);}
+.layout-tv .show-next{grid-area:3/1/4/3;align-self:center;display:flex;flex-direction:column;color:rgb(255 255 255/.8);font-size:1.1vw;line-height:1.35;text-shadow:0 1px 3px rgb(0 0 0/.6);}
+.layout-tv .show-next>b{color:#fff;font-size:1.25vw;font-weight:600;}
+.layout-tv .show-next i{display:none;}
+.layout-tv #itemDetailPage.show-page .infoWrapper>.mainDetailButtons,.layout-tv #itemDetailPage.show-page .mainDetailButtons{position:relative;z-index:1;}
+/* phones */
+.layout-mobile #itemDetailPage.show-page .detailSection>.show-eps{order:2;width:100%;margin:20px 0 30px;}
+.layout-mobile #itemDetailPage.show-page .overview.detail-clamp-text{-webkit-line-clamp:2!important;}
+.layout-mobile .show-eps .se-chips{box-sizing:border-box;width:100vw;gap:8px;margin:0 -3.3vw 4px;padding:2px 3.3vw;}
+.layout-mobile .show-eps .se-chip{min-height:42px;padding:0 18px;border-radius:21px;font-size:15px;}
+.layout-mobile .show-eps .se-title{font-size:19px;flex:1;}
+.layout-mobile .show-eps .se-more button{width:42px;height:42px;}
+.layout-mobile .show-eps .se-more .material-icons{font-size:22px;}
+.layout-mobile .show-eps .se-row{display:block;}
+.layout-mobile .show-eps .se-ep{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;padding:12px 0;border-top:1px solid rgb(255 255 255/.07);}
+.layout-mobile .show-eps .se-ep:first-child{border-top:0;}
+.layout-mobile .show-eps .se-open{display:flex;align-items:center;min-width:0;}
+.layout-mobile .show-eps .se-pic{flex:none;width:136px;border-radius:10px;}
+.layout-mobile .show-eps .se-tick{top:6px;right:6px;width:20px;height:20px;font-size:14px;}
+.layout-mobile .show-eps .se-bar{height:4px;}
+.layout-mobile .show-eps .se-text{flex:1;min-width:0;padding:0 4px 0 14px;}
+.layout-mobile .show-eps .se-name{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;}
+.layout-mobile .show-eps .se-meta{font-size:13px;padding-top:4px;}
+.layout-mobile .show-eps .se-menu{width:40px;height:48px;display:flex;align-items:center;justify-content:center;color:rgb(255 255 255/.75);}
+.layout-mobile .show-eps .se-menu .material-icons{font-size:22px;}
+.layout-mobile .show-eps .se-about{grid-column:1/3;margin:8px 0 0;font-size:13.5px;line-height:1.45;color:rgb(255 255 255/.65);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.layout-mobile .show-eps .se-all{width:100%;min-height:46px;margin-top:6px;border-radius:23px;background:rgb(255 255 255/.09);color:#e5e7eb;font-size:15px;font-weight:600;}
+.layout-mobile .show-next{width:100%;margin:10px 0 0;text-align:center;font-size:14px;color:rgb(255 255 255/.72);line-height:1.4;}
+.layout-mobile .show-next>b{color:#fff;font-weight:600;}
+.layout-mobile .show-next>span::before{content:"\00b7";margin:0 .4em;}
+.layout-mobile .show-next i{display:block;width:min(220px,60vw);height:4px;margin:8px auto 0;border-radius:2px;overflow:hidden;background:rgb(255 255 255/.2);}
