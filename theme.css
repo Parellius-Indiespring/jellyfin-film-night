@@ -777,3 +777,5 @@ html.pause-screen-active .skinHeader.osdHeader{width:auto!important;right:auto!i
 .layout-mobile .show-next>b{color:#fff;font-weight:600;}
 .layout-mobile .show-next>span::before{content:"\00b7";margin:0 .4em;}
 .layout-mobile .show-next i{display:block;width:min(220px,60vw);height:4px;margin:8px auto 0;border-radius:2px;overflow:hidden;background:rgb(255 255 255/.2);}
+/* phones: show the Rotten Tomatoes score too (the base theme hides it on small screens) */
+.layout-mobile #itemDetailPage .itemMiscInfo-primary .mediaInfoCriticRating{display:flex!important;}

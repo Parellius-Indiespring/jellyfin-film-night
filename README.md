@@ -79,6 +79,7 @@ Then hard-refresh your browser, and close and reopen Jellyfin on TVs.
 - Works where Jellyfin uses the web interface: browsers, LG webOS, and the Jellyfin phone apps. It can't restyle native apps, so it won't show on Android TV, Fire TV, Apple TV or Roku.
 - Tested on Jellyfin 12.4 with an LG G6 and in Chromium at phone, foldable, computer and TV sizes. Not tested on iPhones, Samsung TVs or older versions.
 - Actor pages send the actor's IMDb number to Wikidata when the helper isn't used. Nothing about you or your library is sent.
+- Shows missing a Rotten Tomatoes score? Jellyfin Enhanced can fill them in from MDBList with your own free key (Display > MDBList Ratings). Give its two MDBList tasks a nightly schedule so new titles are covered too.
 - If a title is missing its UK rating, set it in Jellyfin's metadata editor. A plain U, 12, 12A, 15 or 18 gets its badge automatically.
 - The rating symbols are the BBFC's trademarks, used here only to show a title's rating. This project isn't connected to the BBFC, Jellyfin or any plugin author.
 
